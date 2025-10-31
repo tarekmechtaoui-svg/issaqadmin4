@@ -3,12 +3,14 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Check, Minus, Plus, ChevronLeft, Zap } from 'lucide-react';
 import { getProductBySlug } from '../lib/supabase';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import { ImageGallery } from '../components/ImageGallery';
 import type { ProductWithCategory } from '../types/database';
 
 export function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const { t, isRTL } = useLanguage();
   const [product, setProduct] = useState<ProductWithCategory | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
@@ -79,9 +81,9 @@ export function ProductDetail() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Product Not Found</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">{t('productNotFound')}</h2>
           <Link to="/products" className="text-[#0ea5a4] hover:text-[#0d9492] font-semibold">
-            Browse All Products
+            {t('browseAllProducts')}
           </Link>
         </div>
       </div>
@@ -96,7 +98,7 @@ export function ProductDetail() {
           className="inline-flex items-center text-gray-600 hover:text-[#0ea5a4] mb-6 transition-colors"
         >
           <ChevronLeft className="h-5 w-5 mr-1" />
-          Back to Products
+          {t('backToProducts')}
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -118,7 +120,7 @@ export function ProductDetail() {
 
             <div className="flex items-baseline space-x-3 mb-6">
               <span className="text-4xl font-bold text-gray-900">
-                ${product.price.toFixed(2)}
+                DA {product.price.toFixed(2)}
               </span>
               <span className="text-sm text-gray-500">{product.currency}</span>
             </div>
@@ -126,22 +128,22 @@ export function ProductDetail() {
             {product.stock_quantity > 0 ? (
               <div className="flex items-center space-x-2 text-green-600 mb-6">
                 <Check className="h-5 w-5" />
-                <span className="font-medium">In Stock</span>
+                <span className="font-medium">{t('inStock')}</span>
               </div>
             ) : (
-              <div className="text-red-600 font-medium mb-6">Out of Stock</div>
+              <div className="text-red-600 font-medium mb-6">{t('outOfStock')}</div>
             )}
 
             {product.description && (
               <div className="mb-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-2">Description</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-2">{t('description')}</h2>
                 <p className="text-gray-600 leading-relaxed">{product.description}</p>
               </div>
             )}
 
             {product.specs && Object.keys(product.specs).length > 0 && (
               <div className="mb-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-3">Specifications</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-3">{t('specifications')}</h2>
                 <div className="space-y-2">
                   {Object.entries(product.specs).map(([key, value]) => (
                     <div key={key} className="flex justify-between py-2 border-b border-gray-100">
@@ -159,7 +161,7 @@ export function ProductDetail() {
 
             <div className="border-t pt-6">
               <div className="flex items-center space-x-4 mb-6">
-                <span className="text-gray-700 font-medium">Quantity:</span>
+                <span className="text-gray-700 font-medium">{t('quantity')}:</span>
                 <div className="flex items-center border border-gray-300 rounded-lg">
                   <button
                     onClick={decrementQuantity}
@@ -188,7 +190,7 @@ export function ProductDetail() {
                   className="w-full flex items-center justify-center space-x-2 bg-slate-900 text-white py-4 rounded-lg font-semibold hover:bg-slate-800 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                 >
                   <Zap className="h-5 w-5" />
-                  <span>Buy Now</span>
+                  <span>{t('buyNow')}</span>
                 </button>
                 <button
                   onClick={handleAddToCart}
@@ -198,12 +200,12 @@ export function ProductDetail() {
                   {addedToCart ? (
                     <>
                       <Check className="h-5 w-5" />
-                      <span>Added to Cart</span>
+                      <span>{t('addedToCart')}</span>
                     </>
                   ) : (
                     <>
                       <ShoppingCart className="h-5 w-5" />
-                      <span>Add to Cart</span>
+                      <span>{t('addToCart')}</span>
                     </>
                   )}
                 </button>

@@ -1,0 +1,265 @@
+export type Language = 'en' | 'fr' | 'ar';
+
+export const translations = {
+  en: {
+    // Header
+    home: 'Home',
+    products: 'Products',
+    phones: 'Phones',
+    accessories: 'Accessories',
+    searchPlaceholder: 'Search products...',
+
+    // Navigation
+    cart: 'Cart',
+    checkout: 'Checkout',
+    backToProducts: 'Back to Products',
+    browseAllProducts: 'Browse All Products',
+    continueShoppingBtn: 'Continue Shopping',
+
+    // Product
+    inStock: 'In Stock',
+    outOfStock: 'Out of Stock',
+    addToCart: 'Add to Cart',
+    addedToCart: 'Added to Cart',
+    buyNow: 'Buy Now',
+    price: 'Price',
+    description: 'Description',
+    specifications: 'Specifications',
+    quantity: 'Quantity',
+    productNotFound: 'Product Not Found',
+
+    // Category
+    filter: 'Filter',
+    allProducts: 'All Products',
+    category: 'Category',
+    sort: 'Sort',
+    sortByNewest: 'Newest',
+    sortByPrice: 'Price: Low to High',
+    sortByPriceDesc: 'Price: High to Low',
+
+    // Cart
+    cartEmpty: 'Your cart is empty',
+    startShopping: 'Start Shopping',
+    orderSummary: 'Order Summary',
+    subtotal: 'Subtotal',
+    shipping: 'Shipping',
+    tax: 'Tax',
+    total: 'Total',
+    free: 'Free',
+    removeItem: 'Remove',
+    updateCart: 'Update Cart',
+    proceedToCheckout: 'Proceed to Checkout',
+
+    // Checkout
+    contactInformation: 'Contact Information',
+    fullName: 'Full Name',
+    shippingAddress: 'Shipping Address',
+    recipientFullName: 'Recipient Full Name',
+    phone: 'Phone Number',
+    country: 'Country',
+    wilaya: 'Wilaya',
+    daira: 'Daira',
+    commune: 'Commune',
+    selectWilaya: 'Select Wilaya',
+    selectDaira: 'Select Daira',
+    selectCommune: 'Select Commune',
+    placeOrder: 'Place Order',
+    processing: 'Processing...',
+    orderConfirmed: 'Order Confirmed!',
+    thankYou: 'Thank you for your order',
+    orderNumber: 'Order Number',
+    weWillContact: 'We will contact you shortly at',
+    validation: 'Validation Error',
+    pleaseSuggestWilay: 'Please select wilaya, daira, and commune.',
+    invalidPhone: 'Please enter a valid Algerian phone number (10 digits starting with 05, 06, or 07)',
+    mustBeTenDigits: 'Must be 10 digits starting with 05, 06, or 07',
+    phoneErrorMsg: 'Phone number must be 10 digits starting with 05, 06, or 07',
+
+    // Footer
+    aboutUs: 'About Us',
+    contact: 'Contact',
+    privacy: 'Privacy Policy',
+    terms: 'Terms & Conditions',
+    followUs: 'Follow Us',
+
+    // Language
+    language: 'Language',
+    english: 'English',
+    french: 'Français',
+    arabic: 'العربية',
+  },
+  fr: {
+    // Header
+    home: 'Accueil',
+    products: 'Produits',
+    phones: 'Téléphones',
+    accessories: 'Accessoires',
+    searchPlaceholder: 'Rechercher des produits...',
+
+    // Navigation
+    cart: 'Panier',
+    checkout: 'Passer la commande',
+    backToProducts: 'Retour aux produits',
+    browseAllProducts: 'Parcourir tous les produits',
+    continueShoppingBtn: 'Continuer vos achats',
+
+    // Product
+    inStock: 'En stock',
+    outOfStock: 'Rupture de stock',
+    addToCart: 'Ajouter au panier',
+    addedToCart: 'Ajouté au panier',
+    buyNow: 'Acheter maintenant',
+    price: 'Prix',
+    description: 'Description',
+    specifications: 'Caractéristiques',
+    quantity: 'Quantité',
+    productNotFound: 'Produit non trouvé',
+
+    // Category
+    filter: 'Filtrer',
+    allProducts: 'Tous les produits',
+    category: 'Catégorie',
+    sort: 'Trier',
+    sortByNewest: 'Plus récent',
+    sortByPrice: 'Prix : croissant',
+    sortByPriceDesc: 'Prix : décroissant',
+
+    // Cart
+    cartEmpty: 'Votre panier est vide',
+    startShopping: 'Commencer vos achats',
+    orderSummary: 'Résumé de la commande',
+    subtotal: 'Sous-total',
+    shipping: 'Livraison',
+    tax: 'Taxe',
+    total: 'Total',
+    free: 'Gratuit',
+    removeItem: 'Supprimer',
+    updateCart: 'Mettre à jour le panier',
+    proceedToCheckout: 'Procéder au paiement',
+
+    // Checkout
+    contactInformation: 'Informations de contact',
+    fullName: 'Nom complet',
+    shippingAddress: 'Adresse de livraison',
+    recipientFullName: 'Nom complet du destinataire',
+    phone: 'Numéro de téléphone',
+    country: 'Pays',
+    wilaya: 'Wilaya',
+    daira: 'Daira',
+    commune: 'Commune',
+    selectWilaya: 'Sélectionner Wilaya',
+    selectDaira: 'Sélectionner Daira',
+    selectCommune: 'Sélectionner Commune',
+    placeOrder: 'Passer la commande',
+    processing: 'Traitement...',
+    orderConfirmed: 'Commande confirmée!',
+    thankYou: 'Merci pour votre commande',
+    orderNumber: 'Numéro de commande',
+    weWillContact: 'Nous vous contacterons bientôt à',
+    validation: 'Erreur de validation',
+    pleaseSuggestWilay: 'Veuillez sélectionner wilaya, daira et commune.',
+    invalidPhone: 'Veuillez entrer un numéro de téléphone algérien valide (10 chiffres commençant par 05, 06 ou 07)',
+    mustBeTenDigits: 'Doit être 10 chiffres commençant par 05, 06 ou 07',
+    phoneErrorMsg: 'Le numéro de téléphone doit être 10 chiffres commençant par 05, 06 ou 07',
+
+    // Footer
+    aboutUs: 'À propos de nous',
+    contact: 'Contact',
+    privacy: 'Politique de confidentialité',
+    terms: 'Conditions générales',
+    followUs: 'Nous suivre',
+
+    // Language
+    language: 'Langue',
+    english: 'English',
+    french: 'Français',
+    arabic: 'العربية',
+  },
+  ar: {
+    // Header
+    home: 'الرئيسية',
+    products: 'المنتجات',
+    phones: 'الهواتف',
+    accessories: 'الملحقات',
+    searchPlaceholder: 'البحث عن المنتجات...',
+
+    // Navigation
+    cart: 'السلة',
+    checkout: 'الدفع',
+    backToProducts: 'العودة إلى المنتجات',
+    browseAllProducts: 'تصفح جميع المنتجات',
+    continueShoppingBtn: 'متابعة التسوق',
+
+    // Product
+    inStock: 'متوفر',
+    outOfStock: 'غير متوفر',
+    addToCart: 'إضافة إلى السلة',
+    addedToCart: 'تمت الإضافة إلى السلة',
+    buyNow: 'شراء الآن',
+    price: 'السعر',
+    description: 'الوصف',
+    specifications: 'المواصفات',
+    quantity: 'الكمية',
+    productNotFound: 'المنتج غير موجود',
+
+    // Category
+    filter: 'تصفية',
+    allProducts: 'جميع المنتجات',
+    category: 'الفئة',
+    sort: 'ترتيب',
+    sortByNewest: 'الأحدث',
+    sortByPrice: 'السعر: من الأقل إلى الأعلى',
+    sortByPriceDesc: 'السعر: من الأعلى إلى الأقل',
+
+    // Cart
+    cartEmpty: 'سلتك فارغة',
+    startShopping: 'ابدأ التسوق',
+    orderSummary: 'ملخص الطلب',
+    subtotal: 'المجموع الفرعي',
+    shipping: 'الشحن',
+    tax: 'الضريبة',
+    total: 'الإجمالي',
+    free: 'مجاني',
+    removeItem: 'حذف',
+    updateCart: 'تحديث السلة',
+    proceedToCheckout: 'الانتقال للدفع',
+
+    // Checkout
+    contactInformation: 'معلومات التواصل',
+    fullName: 'الاسم الكامل',
+    shippingAddress: 'عنوان الشحن',
+    recipientFullName: 'الاسم الكامل للمستقبل',
+    phone: 'رقم الهاتف',
+    country: 'الدولة',
+    wilaya: 'الولاية',
+    daira: 'الدائرة',
+    commune: 'البلدية',
+    selectWilaya: 'اختر ولاية',
+    selectDaira: 'اختر دائرة',
+    selectCommune: 'اختر بلدية',
+    placeOrder: 'تقديم الطلب',
+    processing: 'جاري المعالجة...',
+    orderConfirmed: 'تم تأكيد الطلب!',
+    thankYou: 'شكراً لطلبك',
+    orderNumber: 'رقم الطلب',
+    weWillContact: 'سنتواصل معك قريباً على',
+    validation: 'خطأ في التحقق',
+    pleaseSuggestWilay: 'يرجى تحديد الولاية والدائرة والبلدية.',
+    invalidPhone: 'يرجى إدخال رقم هاتف جزائري صحيح (10 أرقام تبدأ بـ 05 أو 06 أو 07)',
+    mustBeTenDigits: 'يجب أن يكون 10 أرقام تبدأ بـ 05 أو 06 أو 07',
+    phoneErrorMsg: 'يجب أن يكون رقم الهاتف 10 أرقام تبدأ بـ 05 أو 06 أو 07',
+
+    // Footer
+    aboutUs: 'معلومات عنا',
+    contact: 'اتصل بنا',
+    privacy: 'سياسة الخصوصية',
+    terms: 'شروط الخدمة',
+    followUs: 'تابعنا',
+
+    // Language
+    language: 'اللغة',
+    english: 'English',
+    french: 'Français',
+    arabic: 'العربية',
+  },
+};

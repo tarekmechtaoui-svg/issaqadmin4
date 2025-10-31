@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Cart() {
   const { items, updateQuantity, removeItem, getSubtotal } = useCart();
+  const { t, isRTL } = useLanguage();
 
   const subtotal = getSubtotal();
   const shipping = subtotal > 50 ? 0 : 9.99;
@@ -15,13 +17,13 @@ export function Cart() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <ShoppingBag className="h-24 w-24 text-gray-300 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Your Cart is Empty</h2>
-          <p className="text-gray-600 mb-6">Start adding some products to your cart</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('cartEmpty')}</h2>
+          <p className="text-gray-600 mb-6">{t('startShopping')}</p>
           <Link
             to="/products"
             className="inline-block px-8 py-3 bg-[#0ea5a4] text-white rounded-lg font-semibold hover:bg-[#0d9492] transition-colors"
           >
-            Browse Products
+            {t('products')}
           </Link>
         </div>
       </div>
@@ -31,7 +33,7 @@ export function Cart() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-8">{t('cart')}</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
@@ -98,32 +100,24 @@ export function Cart() {
 
           <div className="lg:col-span-1">
             <div className="bg-white rounded-lg p-6 shadow-sm sticky top-24">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">{t('orderSummary')}</h2>
 
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between text-gray-600">
-                  <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>{t('subtotal')}</span>
+                  <span>DA {subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
-                  <span>Shipping</span>
-                  <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                  <span>{t('shipping')}</span>
+                  <span>{shipping === 0 ? t('free') : `DA ${shipping.toFixed(2)}`}</span>
                 </div>
-                {shipping === 0 && (
-                  <p className="text-sm text-green-600">You qualify for free shipping!</p>
-                )}
-                {shipping > 0 && subtotal < 50 && (
-                  <p className="text-sm text-gray-600">
-                    Add ${(50 - subtotal).toFixed(2)} more for free shipping
-                  </p>
-                )}
                 <div className="flex justify-between text-gray-600">
-                  <span>Tax (estimated)</span>
-                  <span>${tax.toFixed(2)}</span>
+                  <span>{t('tax')}</span>
+                  <span>DA {tax.toFixed(2)}</span>
                 </div>
                 <div className="border-t pt-3 flex justify-between text-lg font-bold text-gray-900">
-                  <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>{t('total')}</span>
+                  <span>DA {total.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -131,14 +125,14 @@ export function Cart() {
                 to="/checkout"
                 className="block w-full bg-[#0ea5a4] text-white text-center py-3 rounded-lg font-semibold hover:bg-[#0d9492] transition-colors mb-3"
               >
-                Proceed to Checkout
+                {t('proceedToCheckout')}
               </Link>
 
               <Link
                 to="/products"
                 className="block w-full bg-gray-100 text-gray-700 text-center py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
               >
-                Continue Shopping
+                {t('continueShoppingBtn')}
               </Link>
             </div>
           </div>

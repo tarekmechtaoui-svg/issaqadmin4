@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Zap } from 'lucide-react';
 import type { Product } from '../types/database';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ProductCardProps {
   product: Product;
@@ -10,6 +11,7 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const imageUrl = product.images[0] || 'https://via.placeholder.com/400x400?text=No+Image';
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -62,7 +64,7 @@ export function ProductCard({ product }: ProductCardProps) {
           className="w-full flex items-center justify-center space-x-1 bg-slate-900 text-white py-2 rounded-lg text-sm font-semibold hover:bg-slate-800 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           <Zap className="h-3.5 w-3.5" />
-          <span>Buy Now</span>
+          <span>{t('buyNow')}</span>
         </button>
       </div>
       </div>
