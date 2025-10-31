@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ShoppingCart, Check, Minus, Plus, ChevronLeft } from 'lucide-react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { ShoppingCart, Check, Minus, Plus, ChevronLeft, Zap } from 'lucide-react';
 import { getProductBySlug } from '../lib/supabase';
 import { useCart } from '../context/CartContext';
 import { ImageGallery } from '../components/ImageGallery';
@@ -8,6 +8,7 @@ import type { ProductWithCategory } from '../types/database';
 
 export function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const [product, setProduct] = useState<ProductWithCategory | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
@@ -37,6 +38,12 @@ export function ProductDetail() {
     addItem(product, quantity);
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
+  };
+
+  const handleBuyNow = () => {
+    if (!product) return;
+    addItem(product, quantity);
+    navigate('/checkout');
   };
 
   const incrementQuantity = () => {
@@ -119,7 +126,7 @@ export function ProductDetail() {
             {product.stock_quantity > 0 ? (
               <div className="flex items-center space-x-2 text-green-600 mb-6">
                 <Check className="h-5 w-5" />
-                <span className="font-medium">In Stock ({product.stock_quantity} available)</span>
+                <span className="font-medium">In Stock</span>
               </div>
             ) : (
               <div className="text-red-600 font-medium mb-6">Out of Stock</div>
@@ -174,23 +181,33 @@ export function ProductDetail() {
                 </div>
               </div>
 
-              <button
-                onClick={handleAddToCart}
-                disabled={product.stock_quantity === 0 || addedToCart}
-                className="w-full flex items-center justify-center space-x-2 bg-[#0ea5a4] text-white py-4 rounded-lg font-semibold hover:bg-[#0d9492] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                {addedToCart ? (
-                  <>
-                    <Check className="h-5 w-5" />
-                    <span>Added to Cart</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart className="h-5 w-5" />
-                    <span>Add to Cart</span>
-                  </>
-                )}
-              </button>
+              <div className="space-y-3">
+                <button
+                  onClick={handleBuyNow}
+                  disabled={product.stock_quantity === 0}
+                  className="w-full flex items-center justify-center space-x-2 bg-slate-900 text-white py-4 rounded-lg font-semibold hover:bg-slate-800 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                >
+                  <Zap className="h-5 w-5" />
+                  <span>Buy Now</span>
+                </button>
+                <button
+                  onClick={handleAddToCart}
+                  disabled={product.stock_quantity === 0 || addedToCart}
+                  className="w-full flex items-center justify-center space-x-2 bg-[#0ea5a4] text-white py-4 rounded-lg font-semibold hover:bg-[#0d9492] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                >
+                  {addedToCart ? (
+                    <>
+                      <Check className="h-5 w-5" />
+                      <span>Added to Cart</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart className="h-5 w-5" />
+                      <span>Add to Cart</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -18,8 +18,10 @@ export function Checkout() {
   const [phoneError, setPhoneError] = useState<string | null>(null);
 
   const [selectedWilaya, setSelectedWilaya] = useState('');
+  const [selectedDaira, setSelectedDaira] = useState('');
   const [selectedCommune, setSelectedCommune] = useState('');
   const [wilayas, setWilayas] = useState<Array<{ wilaya_code: string; wilaya_name: string }>>([]);
+  const [dairas, setDairas] = useState<Array<{ daira_name: string }>>([]);
   const [communes, setCommunes] = useState<Array<{ id: number; commune_name: string; daira_name: string; wilaya_code: string; wilaya_name: string; }>>([]);
 
   const [formData, setFormData] = useState({
@@ -44,17 +46,41 @@ export function Checkout() {
     setWilayas(uniqueWilayas);
   }, []);
 
-  // Update communes when wilaya changes
+  // Update dairas when wilaya changes
   useEffect(() => {
     if (selectedWilaya) {
-      const filteredCommunes = algeriaData.filter(item => item.wilaya_code === selectedWilaya);
-      setCommunes(filteredCommunes);
-      setSelectedCommune(''); // Reset commune when wilaya changes
+      const filteredByWilaya = algeriaData.filter(item => item.wilaya_code === selectedWilaya);
+      const uniqueDairas = filteredByWilaya.reduce<Array<{ daira_name: string }>>((acc, item) => {
+        if (!acc.find(d => d.daira_name === item.daira_name)) {
+          acc.push({ daira_name: item.daira_name });
+        }
+        return acc;
+      }, []);
+      setDairas(uniqueDairas);
+      setSelectedDaira('');
+      setSelectedCommune('');
+      setCommunes([]);
     } else {
+      setDairas([]);
+      setSelectedDaira('');
       setCommunes([]);
       setSelectedCommune('');
     }
   }, [selectedWilaya]);
+
+  // Update communes when daira changes
+  useEffect(() => {
+    if (selectedWilaya && selectedDaira) {
+      const filteredCommunes = algeriaData.filter(
+        item => item.wilaya_code === selectedWilaya && item.daira_name === selectedDaira
+      );
+      setCommunes(filteredCommunes);
+      setSelectedCommune('');
+    } else {
+      setCommunes([]);
+      setSelectedCommune('');
+    }
+  }, [selectedWilaya, selectedDaira]);
 
   const subtotal = getSubtotal();
   const shipping = subtotal > 50 ? 0 : 9.99;
@@ -99,6 +125,10 @@ export function Checkout() {
     setSelectedWilaya(e.target.value);
   };
 
+  const handleDairaChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedDaira(e.target.value);
+  };
+
   const handleCommuneChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedCommune(e.target.value);
   };
@@ -109,8 +139,8 @@ export function Checkout() {
     setError(null);
 
     // Validate Algerian address
-    if (!selectedWilaya || !selectedCommune) {
-      setError('Please select both wilaya and commune.');
+    if (!selectedWilaya || !selectedDaira || !selectedCommune) {
+      setError('Please select wilaya, daira, and commune.');
       setLoading(false);
       return;
     }
@@ -285,8 +315,7 @@ export function Checkout() {
                     />
                   </div>
 
-                  {/* Algerian Wilaya and Commune Selection */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4">
                     <div>
                       <label htmlFor="wilaya" className="block text-sm font-medium text-gray-700 mb-1">
                         Wilaya *
@@ -308,6 +337,27 @@ export function Checkout() {
                       </select>
                     </div>
                     <div>
+                      <label htmlFor="daira" className="block text-sm font-medium text-gray-700 mb-1">
+                        Daira *
+                      </label>
+                      <select
+                        id="daira"
+                        name="daira"
+                        required
+                        value={selectedDaira}
+                        onChange={handleDairaChange}
+                        disabled={!selectedWilaya}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0ea5a4] focus:border-transparent disabled:bg-gray-50 disabled:cursor-not-allowed"
+                      >
+                        <option value="">Select Daira</option>
+                        {dairas.map((daira, index) => (
+                          <option key={index} value={daira.daira_name}>
+                            {daira.daira_name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
                       <label htmlFor="commune" className="block text-sm font-medium text-gray-700 mb-1">
                         Commune *
                       </label>
@@ -317,7 +367,7 @@ export function Checkout() {
                         required
                         value={selectedCommune}
                         onChange={handleCommuneChange}
-                        disabled={!selectedWilaya}
+                        disabled={!selectedDaira}
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0ea5a4] focus:border-transparent disabled:bg-gray-50 disabled:cursor-not-allowed"
                       >
                         <option value="">Select Commune</option>
